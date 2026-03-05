@@ -6,10 +6,15 @@ llm:
   cli:
     command: claude
 
-whisperx:
-  language: ja
-  model: large-v3
-  device: cpu
+transcriber:
+  engine: whisperx
+  whisperx:
+    language: ja
+    model: large-v3
+    device: cpu
+  moonshine:
+    language: ja
+    model: moonshine-tiny-ja
 
 output:
   dir: ./output

@@ -22,6 +22,17 @@ const WhisperXSchema = z.object({
   device: z.string().default("cpu"),
 });
 
+const MoonshineSchema = z.object({
+  language: z.string().default("ja"),
+  model: z.string().default("moonshine-tiny-ja"),
+});
+
+const TranscriberSchema = z.object({
+  engine: z.enum(["whisperx", "moonshine"]).default("whisperx"),
+  whisperx: WhisperXSchema.default(() => WhisperXSchema.parse({})),
+  moonshine: MoonshineSchema.default(() => MoonshineSchema.parse({})),
+});
+
 const OutputSchema = z.object({
   dir: z.string().default("./output"),
   template: z.string().default("./templates/default.md.hbs"),
@@ -38,7 +49,7 @@ const KnowledgeSchema = z.object({
 
 export const ConfigSchema = z.object({
   llm: LLMSchema.default(() => LLMSchema.parse({})),
-  whisperx: WhisperXSchema.default(() => WhisperXSchema.parse({})),
+  transcriber: TranscriberSchema.default(() => TranscriberSchema.parse({})),
   output: OutputSchema.default(() => OutputSchema.parse({})),
   knowledge: KnowledgeSchema.default(() => KnowledgeSchema.parse({})),
 });

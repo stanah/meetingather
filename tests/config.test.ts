@@ -9,7 +9,11 @@ describe("ConfigSchema", () => {
         api: { provider: "claude", model: "claude-sonnet-4-5-20250514" },
         cli: { command: "claude" },
       },
-      whisperx: { language: "ja", model: "large-v3", device: "cpu" },
+      transcriber: {
+        engine: "whisperx",
+        whisperx: { language: "ja", model: "large-v3", device: "cpu" },
+        moonshine: { language: "ja", model: "moonshine-tiny-ja" },
+      },
       output: { dir: "./output", template: "./templates/default.md.hbs" },
       knowledge: {
         mappings: [{ match: "*", target: "knowledge/general.json" }],
@@ -21,7 +25,8 @@ describe("ConfigSchema", () => {
   it("should provide defaults for optional fields", () => {
     const config = defaultConfig();
     expect(config.llm.defaultProvider).toBe("api");
-    expect(config.whisperx.language).toBe("ja");
+    expect(config.transcriber.engine).toBe("whisperx");
+    expect(config.transcriber.whisperx.language).toBe("ja");
     expect(config.output.dir).toBe("./output");
   });
 
@@ -32,7 +37,35 @@ describe("ConfigSchema", () => {
     expect(result.success).toBe(true);
     if (result.success) {
       expect(result.data.llm.defaultProvider).toBe("cli");
-      expect(result.data.whisperx.language).toBe("ja");
+      expect(result.data.transcriber.engine).toBe("whisperx");
     }
+  });
+});
+
+describe("transcriber config", () => {
+  it("should default to whisperx engine", () => {
+    const config = defaultConfig();
+    expect(config.transcriber.engine).toBe("whisperx");
+  });
+
+  it("should accept moonshine engine", () => {
+    const config = ConfigSchema.parse({
+      transcriber: { engine: "moonshine", moonshine: { language: "ja", model: "moonshine-tiny-ja" } },
+    });
+    expect(config.transcriber.engine).toBe("moonshine");
+    expect(config.transcriber.moonshine.language).toBe("ja");
+  });
+
+  it("should preserve whisperx defaults in transcriber", () => {
+    const config = defaultConfig();
+    expect(config.transcriber.whisperx.language).toBe("ja");
+    expect(config.transcriber.whisperx.model).toBe("large-v3");
+    expect(config.transcriber.whisperx.device).toBe("cpu");
+  });
+
+  it("should provide moonshine defaults", () => {
+    const config = defaultConfig();
+    expect(config.transcriber.moonshine.language).toBe("ja");
+    expect(config.transcriber.moonshine.model).toBe("moonshine-tiny-ja");
   });
 });
