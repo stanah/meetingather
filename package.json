@@ -1,0 +1,33 @@
+{
+  "name": "meetingather",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Teams meeting transcription and knowledge management CLI",
+  "main": "index.js",
+  "bin": {
+    "meetingather": "dist/index.js"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.27.0",
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  },
+  "dependencies": {
+    "commander": "^14.0.3",
+    "cosmiconfig": "^9.0.1",
+    "handlebars": "^4.7.8",
+    "yaml": "^2.8.2",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.3",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  }
+}
