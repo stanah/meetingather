@@ -15,9 +15,14 @@
   "license": "ISC",
   "packageManager": "pnpm@10.27.0",
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild"]
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "^3.0.58",
+    "@ai-sdk/openai": "^3.0.41",
+    "ai": "^6.0.116",
     "commander": "^14.0.3",
     "cosmiconfig": "^9.0.1",
     "handlebars": "^4.7.8",
