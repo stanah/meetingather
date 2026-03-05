@@ -4,7 +4,7 @@ import { buildWhisperXArgs, parseWhisperXOutput } from "../../../src/steps/trans
 describe("buildWhisperXArgs", () => {
   it("should build correct whisperx args", () => {
     const args = buildWhisperXArgs("/input/audio.wav", "/output", { language: "ja", model: "large-v3", device: "cpu" });
-    expect(args).toContain("--diarize");
+    expect(args).not.toContain("--diarize");
     expect(args).toContain("--language");
     expect(args).toContain("ja");
     expect(args).toContain("--model");

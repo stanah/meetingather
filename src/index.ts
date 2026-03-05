@@ -5,6 +5,7 @@ import { loadConfig } from "./config.js";
 import { Pipeline } from "./pipeline.js";
 import { extractStep } from "./steps/extract.js";
 import { transcribeStep } from "./steps/transcribe.js";
+import { diarizeStep } from "./steps/diarize.js";
 import { refineStep } from "./steps/refine.js";
 import { summarizeStep } from "./steps/summarize.js";
 import { updateDocsStep } from "./steps/update-docs.js";
@@ -22,7 +23,7 @@ program
   .description("一気通貫で全ステップを実行")
   .argument("<input>", "入力ファイル (.mp4, .wav, .m4a)")
   .option("-c, --config <path>", "設定ファイルのパス")
-  .option("--from <step>", "指定ステップから再実行 (extract, transcribe, refine, summarize, update-docs, render)")
+  .option("--from <step>", "指定ステップから再実行 (extract, transcribe, diarize, refine, summarize, update-docs, render)")
   .option("--meeting-id <id>", "会議ID (省略時はファイル名+日付から生成)")
   .action(async (input: string, options: { config?: string; from?: string; meetingId?: string }) => {
     const config = await loadConfig(options.config);
@@ -34,6 +35,7 @@ program
     const pipeline = new Pipeline([
       extractStep,
       transcribeStep,
+      diarizeStep,
       refineStep,
       summarizeStep,
       updateDocsStep,
@@ -63,7 +65,7 @@ program
       options.meetingId ??
       `${new Date().toISOString().slice(0, 10)}-${path.basename(input, path.extname(input))}`;
 
-    const pipeline = new Pipeline([extractStep, transcribeStep]);
+    const pipeline = new Pipeline([extractStep, transcribeStep, diarizeStep]);
     const result = await pipeline.run(inputPath, {
       config,
       outputDir: path.resolve(config.output.dir),

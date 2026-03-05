@@ -10,7 +10,7 @@ interface WhisperXConfig {
 }
 
 export function buildWhisperXArgs(audioPath: string, outputDir: string, config: WhisperXConfig): string[] {
-  return [audioPath, "--diarize", "--language", config.language, "--model", config.model, "--device", config.device, "--output_format", "json", "--output_dir", outputDir];
+  return [audioPath, "--language", config.language, "--model", config.model, "--device", config.device, "--output_format", "json", "--output_dir", outputDir];
 }
 
 export function parseWhisperXOutput(raw: { segments: Array<{ start: number; end: number; text: string; speaker?: string }> }, meetingId: string): Transcript {
