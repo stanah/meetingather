@@ -1,0 +1,21 @@
+llm:
+  defaultProvider: api
+  api:
+    provider: claude
+    model: claude-sonnet-4-5-20250514
+  cli:
+    command: claude
+
+whisperx:
+  language: ja
+  model: large-v3
+  device: cpu
+
+output:
+  dir: ./output
+  template: ./templates/default.md.hbs
+
+knowledge:
+  mappings:
+    - match: "*"
+      target: knowledge/general.json

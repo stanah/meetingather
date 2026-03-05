@@ -1,0 +1,35 @@
+# {{meetingId}}
+
+## 概要
+
+{{overview}}
+
+## トピック
+
+{{#each topics}}
+### {{title}}
+
+{{summary}}
+
+{{#if keyPoints.length}}
+**要点:**
+{{#each keyPoints}}
+- {{this}}
+{{/each}}
+{{/if}}
+
+{{/each}}
+
+## アクションアイテム
+
+| 担当者 | タスク | 期限 |
+|--------|--------|------|
+{{#each actionItems}}
+| {{assignee}} | {{task}} | {{#if deadline}}{{deadline}}{{else}}-{{/if}} |
+{{/each}}
+
+## 決定事項
+
+{{#each decisions}}
+- **{{description}}** (背景: {{context}}, 決定者: {{#each decidedBy}}{{this}}{{#unless @last}}, {{/unless}}{{/each}})
+{{/each}}
