@@ -7,7 +7,9 @@ describe("buildMoonshineScript", () => {
     expect(script).toContain("moonshine_voice");
     expect(script).toContain("/input/audio.wav");
     expect(script).toContain("/output/result.json");
-    expect(script).toContain("moonshine-tiny-ja");
+    expect(script).toContain('get_model_for_language("ja")');
+    expect(script).toContain("transcribe_without_streaming");
+    expect(script).toContain("load_wav_file");
   });
 });
 

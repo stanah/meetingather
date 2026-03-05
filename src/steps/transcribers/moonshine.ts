@@ -18,17 +18,20 @@ interface MoonshineSegment {
 export function buildMoonshineScript(audioPath: string, outputPath: string, config: MoonshineConfig): string {
   return [
     "import json",
-    "from moonshine_voice import Transcriber",
-    `transcriber = Transcriber(model_name="${config.model}")`,
-    `result = transcriber.transcribe("${audioPath}")`,
+    "import moonshine_voice as mv",
+    `model_path, model_arch = mv.get_model_for_language("${config.language}")`,
+    "t = mv.Transcriber(model_path=model_path, model_arch=model_arch)",
+    `audio_data, sample_rate = mv.load_wav_file("${audioPath}")`,
+    "result = t.transcribe_without_streaming(audio_data, sample_rate=sample_rate)",
     "lines = []",
     "for line in result.lines:",
-    '    entry = {"start": line.start, "end": line.end, "text": line.text}',
-    '    if hasattr(line, "speaker_index") and line.speaker_index is not None:',
+    '    entry = {"start": line.start_time, "end": line.start_time + line.duration, "text": line.text}',
+    "    if line.has_speaker_id:",
     '        entry["speaker_index"] = line.speaker_index',
     "    lines.append(entry)",
+    "t.close()",
     `with open("${outputPath}", "w") as f:`,
-    "    json.dump({\"lines\": lines}, f, ensure_ascii=False, indent=2)",
+    '    json.dump({"lines": lines}, f, ensure_ascii=False, indent=2)',
   ].join("\n");
 }
 
