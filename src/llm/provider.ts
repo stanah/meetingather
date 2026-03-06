@@ -30,7 +30,7 @@ function createCLIProvider(config: Config["llm"]["cli"]): LLMProvider {
   return {
     type: "cli",
     async generate(prompt: string, _options?: { jsonMode?: boolean }): Promise<string> {
-      if (config.command === "kiro") {
+      if (config.command === "kiro-cli") {
         const { generateWithCLI } = await import("./cli/kiro.js");
         return generateWithCLI(prompt);
       }

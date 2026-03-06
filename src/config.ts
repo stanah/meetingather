@@ -7,7 +7,7 @@ const LLMApiSchema = z.object({
 });
 
 const LLMCliSchema = z.object({
-  command: z.enum(["claude", "kiro"]).default("claude"),
+  command: z.enum(["claude", "kiro-cli"]).default("claude"),
 });
 
 const LLMSchema = z.object({

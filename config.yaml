@@ -1,10 +1,10 @@
 llm:
-  defaultProvider: api
+  defaultProvider: cli
   api:
     provider: claude
     model: claude-sonnet-4-5-20250514
   cli:
-    command: claude
+    command: kiro-cli
 
 transcriber:
   engine: whisperx
