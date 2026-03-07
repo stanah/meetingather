@@ -7,10 +7,20 @@ function stripAnsi(text: string): string {
 
 export function extractContent(rawOutput: string): string {
   const stripped = stripAnsi(rawOutput);
-  // Remove the prompt line ("> ...") and credit/time footer
+  // Try to extract JSON from code blocks or raw output
+  const jsonBlockMatch = stripped.match(/```(?:json)?\s*\n([\s\S]*?)\n```/);
+  if (jsonBlockMatch) {
+    return jsonBlockMatch[1].trim();
+  }
+  // Try to find raw JSON object/array
+  const jsonMatch = stripped.match(/(\{[\s\S]*\}|\[[\s\S]*\])/);
+  if (jsonMatch) {
+    return jsonMatch[1].trim();
+  }
+  // Fallback: filter non-content lines
   const lines = stripped.split("\n").filter((line) => {
     const trimmed = line.trim();
-    if (trimmed.startsWith(">") && trimmed.length < 5) return false;
+    if (trimmed.startsWith(">")) return false;
     if (trimmed.startsWith("▸ Credits:")) return false;
     if (trimmed === "") return false;
     return true;

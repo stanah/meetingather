@@ -10,7 +10,11 @@ interface WhisperXConfig {
 }
 
 export function buildWhisperXArgs(audioPath: string, outputDir: string, config: WhisperXConfig): string[] {
-  return [audioPath, "--language", config.language, "--model", config.model, "--device", config.device, "--output_format", "json", "--output_dir", outputDir];
+  const args = [audioPath, "--language", config.language, "--model", config.model, "--device", config.device, "--output_format", "json", "--output_dir", outputDir];
+  if (config.device === "cpu") {
+    args.push("--compute_type", "int8");
+  }
+  return args;
 }
 
 export function parseWhisperXOutput(raw: { segments: Array<{ start: number; end: number; text: string; speaker?: string }> }, meetingId: string): Transcript {
